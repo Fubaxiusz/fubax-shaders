@@ -1,4 +1,4 @@
-/* Perfect Perspective - Fisheye PS (version 6.0.0)
+/* Perfect Perspective - Fisheye PS (version 6.0.1)
 __________               _______________
 \______   \ ____________/ ____\______   \ ___________  ____________
  |     ___// __ \_  __ \   __\ |     ___// __ \_  __ \/  ___/\____ \
@@ -679,16 +679,16 @@ float3 p_perfectPerspective(
 
 technique PerfectPerspectiveDual
 <
-	ui_label = "LENS: Dual Distortion";
+	ui_label = "LENS.FX: Bi-functional";
 	ui_tooltip =
-		"GET BI-FUNCTIONAL, DUAL DISTORTION LENS\n"
-		"\n"
 		" __________               _______________\n"
 		" \\______   \\ ____________/ ____\\______   \\ ___________  ____________\n"
 		"  |     ___// __ \\_  __ \\   __\\ |     ___// __ \\_  __ \\/  ___/\\____ \\\n"
 		"  |    |   \\  ___/|  | \\/|  |   |    |   \\  ___/|  | \\/\\___ \\ |  |_> >\n"
 		"  |____|    \\___  >__|   |__|   |____|    \\___  >__|  /____  >|   __/\n"
 		"                \\/                            \\/           \\/ |__|\n"
+		"Aximorphic (dual axis control) lens distortion effect, fully featured.\n"
+		"\n"
 		"Instructions:\n"
 		"\n"
 		"	1. Select proper FOV angle/type matching game/settings.\n"

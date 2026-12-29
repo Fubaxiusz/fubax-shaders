@@ -9,23 +9,19 @@ If you want to support this, visit [*PayPal link*](https://paypal.me/fubax).
 -----
 
 # FAQ for gamedevs
-*How to legally integrate Fisheye shader into an upcoming game?*
-* Add credit and indicate if changes were made, preferably in the end credits.
-* Share the altered shader code on GitHub, if changed, under the same license.
+*How to integrate Fisheye shader into my upcoming game?*
+* Let me know, by email so I can be happy. *(it's in the source)*
+* Add my name in the game credits.
 
 Example:
 
 ```
-Implements modified Aximorphic virtual lens (CC+ BY-SA 3.0)
-by Jakub Max Fober
-See the source on [our website link]
+Using Aximorphic camera by Jakub Max Fober
+(OCL v1.1 + SWAtt v1 + Micro v1)
 ```
-
-Additionally, you can [send me a notice](mailto:jakub.m.fober@protonmail.com) and I will happily promote your work.
-
 -----
 
-### [Perfect Perspective](/Shaders/PerfectPerspective.fx) FX (OCL v1.1 + SWAtt v1) [*wiki*](https://github.com/Fubaxiusz/fubax-shaders/wiki/PerfectPerspective)
+### Perfect Perspective FX family (OCL v1.1 + SWAtt v1 + Micro v1) [*wiki*](https://github.com/Fubaxiusz/fubax-shaders/wiki/PerfectPerspective)
 ![Wreckfest with Perfect Perspective shader](https://github.com/Fubaxiusz/fubax-shaders/assets/34406163/c1c9d992-7fc8-4a32-a3ca-e7c201dd8105)
 I recommend use of [REST addon](https://github.com/4lex4nder/ReshadeEffectShaderToggler/releases) to ignore the game UI.
 
@@ -35,7 +31,7 @@ I recommend use of [REST addon](https://github.com/4lex4nder/ReshadeEffectShader
 ### [Filmic Anamorphic Sharpen](/Shaders/FilmicAnamorphSharpen.fx) FX (CC BY-SA 4.0)
 ![Inside Depth 6 with Filmic Anamorphic Sharpen shader](https://github.com/Fubaxiusz/fubax-shaders/assets/34406163/0ac08113-0f7a-4ad7-a78f-c02c48cf21da)
 
-### [Vectorscope](/Shaders/Vectorscope.fx) FX (CC+ BY-NC-ND 3.0)
+### [Vectorscope](/Shaders/Vectorscope.fx) and Scopes FX family (OCL v1.1 + SWAtt v1)
 ![MirrorsEdge with Vectorscope shader](https://github.com/Fubaxiusz/fubax-shaders/assets/34406163/c3d9c5c4-8203-4505-b3e6-bba63863a629)
 
 ### About ReShade
@@ -74,5 +70,5 @@ Contact me via e-mail [*jakub.m.fober@pm.me*](mailto:jakub.m.fober@protonmail.co
 Besides the shaders created from the ground up by me, a few of them were created as entirely new versions of existing effects, like [Tilt Shift](/Shaders/TiltShift.fx), [Monitor Gamma](/Shaders/MonitorGamma.fx) or [ACES](/Shaders/ACES.fx).
 
 <p align=center>
-© 2023 Jakub Maksymilian Fober
+© 2026 Jakub Maksymilian Fober
 </p>

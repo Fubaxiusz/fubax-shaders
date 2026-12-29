@@ -1,52 +1,25 @@
-/*------------------.
-| :: Description :: |
-'-------------------/
+/* Lens Distortion PS (version 1.4.3)
 
-Lens Distortion PS (version 1.4.2)
+> Copyright notice:
+© 2022-2026 Jakub Maksymilian Fober
 
-Copyright:
-This code © 2022-2023 Jakub Maksymilian Fober
+> Licensing:
+Licensed under the Open Community License v1.1 + Software Attribution v1
+(OCL v1.1 + SWAtt v1). To view the authoritative license text visit these links:
+https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/LICENSE
+https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/addons/SWAtt-v1.md
+For a summary visit this link:
+https://github.com/OpenCommunityLicence/OpenCommunityLicence
 
-License:
-This work is licensed under the Creative Commons Attribution-NonCommercial-
-NoDerivs 3.0 Unported License. To view a copy of this license, visit
-http://creativecommons.org/licenses/by-nc-nd/3.0/
-
-Additional permissions under Creative Commons Plus (CC+):
-
-§ 1. The copyright owner further grants permission for commercial reuse of image
-recordings based on the work (e.g., Let's Play videos, gameplay streams, and
-screenshots featuring ReShade filters). Any such use must include credit to the
-creator and the name of the used shader.
- Intent §: To facilitate non-corporate, common use of the shader at no cost.
-Outcome §: That recognition of the work in any derivative images is ensured.
-
-§ 2. Additionally, permission is granted for the translation of the front-end UI
-text within this shader.
- Intent §: To increase accessibility and understanding across different
-languages.
-Outcome §: That usability across users from diverse linguistic backgrounds is
-promoted, allowing them to fully engage with the shader.
-
-Contact:
-If you want additional licensing for your commercial product, please contact me:
+> Contact info:
+For inquiries, please contact the designer and copyright owner at:
 jakub.m.fober@protonmail.com
+________________________________________________________________________________
 
-██████████▀▀▀▀▀      ▄▄▄▄▄▄▄      ▀▀▀▀▀███████████
-██▀▀▀           █████▀▀▀▀▀▀▀█████            ▀▀▀██
-▀               ███           ███                ▀
-                ██             ██
-                ██             ██
-                ██             ██
-▄               ███           ███                ▄
-██▄▄▄           █████▄▄▄▄▄▄▄█████            ▄▄▄██
-██████████▄▄▄▄▄      ▀▀▀▀▀▀▀      ▄▄▄▄▄███████████
-  P   A   N   T   O   M   O   R   P   H   I   C
+> Updates:
+Visit GitHub repo at https://github.com/Fubaxiusz/fubax-shaders
 
-For updates visit GitHub repository at
-https://github.com/Fubaxiusz/fubax-shaders.
-
-About:
+> Sources:
 This shader version is based upon following research article:
 	Temporally-smooth Antialiasing and Lens Distortion
 	with Rasterization Map
@@ -57,15 +30,15 @@ and
 	arXiv:2102.12682 [cs.GR] (2021)
 	https://arxiv.org/abs/2102.12682
 by Fober, J. M.
-*/
+________________________________________________________________________________
 
-/*-------------.
-| :: Macros :: |
-'-------------*/
+Please respect the license */
+
+/* >> Macros << */
 
 // Alternative anamorphic mode
-#ifndef PATNOMORPHIC_LENS_MODE
-	#define PATNOMORPHIC_LENS_MODE 0
+#ifndef AXIMORPHIC_LENS_MODE
+	#define AXIMORPHIC_LENS_MODE 0
 #endif
 // Parallax aberration mode
 #ifndef PARALLAX_ABERRATION
@@ -78,9 +51,7 @@ by Fober, J. M.
 	#define PARRALLAX_ABERRATION_MAX_SAMPLES 255u
 #endif
 
-/*--------------.
-| :: Commons :: |
-'--------------*/
+/* >> Commons << */
 
 #include "ReShade.fxh"
 #include "ReShadeUI.fxh"
@@ -88,9 +59,7 @@ by Fober, J. M.
 #include "LinearWorkflow.fxh"
 #include "BlueNoiseDither.fxh"
 
-/*-----------.
-| :: Menu :: |
-'-----------*/
+/* >> Menu << */
 
 uniform bool ShowGrid
 <	__UNIFORM_INPUT_BOOL1
@@ -101,9 +70,9 @@ uniform bool ShowGrid
 		"match its distortion profile.";
 > = false;
 
-// :: Main distortion :: //
+// Main distortion
 
-#if PATNOMORPHIC_LENS_MODE==0
+#if AXIMORPHIC_LENS_MODE==0
 	uniform float4 K
 	<	__UNIFORM_DRAG_FLOAT4
 		ui_min = -0.2;
@@ -156,7 +125,7 @@ uniform bool ShowGrid
 	> = 0f;
 #endif
 
-// :: Color :: //
+// Color
 
 uniform bool UseVignette
 <	__UNIFORM_DRAG_FLOAT2
@@ -174,7 +143,7 @@ uniform float T
 	ui_category = "Color aberrations";
 > = -0.2;
 
-// :: Miss-alignment :: //
+// Miss-alignment
 
 uniform float2 P
 <	__UNIFORM_DRAG_FLOAT2
@@ -205,7 +174,7 @@ uniform float2 C
 
 #if PARALLAX_ABERRATION
 
-// :: Parallax :: //
+// Parallax
 
 uniform float4 Kp
 <	__UNIFORM_DRAG_FLOAT4
@@ -219,7 +188,7 @@ uniform float4 Kp
 > = 0f;
 #endif
 
-// :: Border :: //
+// Border
 
 uniform bool MirrorBorder
 <	__UNIFORM_INPUT_BOOL1
@@ -266,7 +235,7 @@ uniform uint BorderGContinuity
 	ui_category = "Border";
 > = 3u;
 
-// :: Grid :: //
+// Grid
 
 uniform float DimGridBackground
 <	__UNIFORM_SLIDER_FLOAT1
@@ -318,7 +287,7 @@ uniform float GridTilt
 	ui_category = "Grid";
 > = 0f;
 
-// :: Performance :: //
+// Performance
 
 uniform uint ChromaticSamplesLimit
 <	__UNIFORM_SLIDER_INT1
@@ -342,9 +311,7 @@ uniform uint ParallaxSamples
 > = 32u;
 #endif
 
-/*---------------.
-| :: Textures :: |
-'---------------*/
+/* >> Textures << */
 
 // Define screen texture with mirror tiles
 sampler BackBuffer
@@ -355,9 +322,7 @@ sampler BackBuffer
 	AddressV = MIRROR;
 };
 
-/*----------------.
-| :: Functions :: |
-'----------------*/
+/* >> Functions << */
 
 // Get reciprocal screen aspect ratio (1/x)
 #define BUFFER_RCP_ASPECT_RATIO (BUFFER_HEIGHT*BUFFER_RCP_WIDTH)
@@ -424,9 +389,7 @@ float GetBorderMask(float2 borderCoord)
 		return aastep(glength(0u, borderCoord)-1f);
 }
 
-/*--------------.
-| :: Shaders :: |
-'--------------*/
+/* >> Shaders << */
 
 // Vertex shader generating a triangle covering the entire screen
 void LensDistortVS(
@@ -513,7 +476,7 @@ void LensDistortPS(
 )
 {
 	// Bypass all effects
-#if PATNOMORPHIC_LENS_MODE==0
+#if AXIMORPHIC_LENS_MODE==0
 	if (!ShowGrid && all(K==0f) && all(P==0f) && all(Q==0f))
 #else
 	if (!ShowGrid && all(Kx==0f) && all(Ky==0f) && all(P==0f) && all(Q==0f))
@@ -526,7 +489,7 @@ void LensDistortPS(
 	// Get aspect-ratio transform vector for the view coordinates
 	const float2 aspectScalar = 0.5/normalize(BUFFER_SCREEN_SIZE);
 
-#if PATNOMORPHIC_LENS_MODE==0
+#if AXIMORPHIC_LENS_MODE==0
 	bool isDistorted = any(K!=0f) || any(P!=0f) || any(Q!=0f);
 #else
 	bool isDistorted = any(Kx!=0f) || any(Ky!=0f) || any(P!=0f) || any(Q!=0f);
@@ -534,7 +497,7 @@ void LensDistortPS(
 	if (isDistorted) // distort coordinates
 	{
 		viewCoord -= C; // Cardinal offset (a)
-#if PATNOMORPHIC_LENS_MODE==0
+#if AXIMORPHIC_LENS_MODE==0
 		// Get anamorphic coordinates
 		float2 anamViewCoord = viewCoord; anamViewCoord.y /= S;
 		// Get radius at increasing even powers
@@ -706,18 +669,16 @@ void LensDistortPS(
 	color = BlueNoise::dither(color, uint2(pixelPos.xy)); // Dither
 }
 
-/*-------------.
-| :: Output :: |
-'-------------*/
+/* >> Output << */
 
 technique LensDistort
 <
-	ui_label = "Lens distortion";
+	ui_label = "LENS.FX: Distortion correction";
 	ui_tooltip =
 		"Apply camera lens distortion to the image.\n"
 		"\n"
 		"	· Brown-Conrady lens division model\n"
-#if PATNOMORPHIC_LENS_MODE==0
+#if AXIMORPHIC_LENS_MODE==0
 		"	· Anamorphic distortion\n"
 #else
 		"	· Pantomorphic distortion\n"

@@ -1,38 +1,21 @@
-/*------------------.
-| :: Description :: |
-'-------------------/
+/* Scopes FX - Vectorscope PS/VS (version 1.7.3)
 
-Scopes FX - Vectorscope PS/VS (version 1.7.2)
+> Copyright notice:
+© 2021-2026 Jakub Maksymilian Fober
 
-Copyright:
-This code © 2021-2023 Jakub Maksymilian Fober
+> Licensing:
+Licensed under the Open Community License v1.1 + Software Attribution v1
+(OCL v1.1 + SWAtt v1). To view the authoritative license text visit these links:
+https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/LICENSE
+https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/addons/SWAtt-v1.md
+For a summary visit this link:
+https://github.com/OpenCommunityLicence/OpenCommunityLicence
 
-License:
-This work is licensed under the Creative Commons Attribution-NonCommercial-
-NoDerivs 3.0 Unported License. To view a copy of this license, visit
-http://creativecommons.org/licenses/by-nc-nd/3.0/
-
-Additional permissions under Creative Commons Plus (CC+):
-
-§ 1. The copyright owner further grants permission for commercial reuse of image
-recordings based on the work (e.g., Let's Play videos, gameplay streams, and
-screenshots featuring ReShade filters). Any such use must include credit to the
-creator and the name of the used shader.
- Intent §: To facilitate non-corporate, common use of the shader at no cost.
-Outcome §: That recognition of the work in any derivative images is ensured.
-
-§ 2. Additionally, permission is granted for the translation of the front-end UI
-text within this shader.
- Intent §: To increase accessibility and understanding across different
-languages.
-Outcome §: That usability across users from diverse linguistic backgrounds is
-promoted, allowing them to fully engage with the shader.
-
-Contact:
-If you want additional licensing for your commercial product, please contact me:
+> Contact info:
+For inquiries, please contact the designer and copyright owner at:
 jakub.m.fober@protonmail.com
 
-About:
+> About:
 This effect will analyze all the pixels on the screen and display them
 as a vectorscope color-wheel.
 */
@@ -472,7 +455,7 @@ void DisplayVectorscopePS(
 
 technique Vectorscope
 <
-	ui_label = "scopes FX: vectorscope analysis";
+	ui_label = "SCOPES.FX: Vectorscope";
 	ui_tooltip =
 		"Analyze colors using vectorscope color-wheel.\n"
 		"\n"

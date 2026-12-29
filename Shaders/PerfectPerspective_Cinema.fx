@@ -1,48 +1,49 @@
-/* Perfect Perspective - Cinema PS (version 6.0.0)
+/* Perfect Perspective - Cinema PS (version 6.0.1)
 __________               _______________
 \______   \ ____________/ ____\______   \ ___________  ____________
  |     ___// __ \_  __ \   __\ |     ___// __ \_  __ \/  ___/\____ \
  |    |   \  ___/|  | \/|  |   |    |   \  ___/|  | \/\___ \ |  |_> >
  |____|    \___  >__|   |__|   |____|    \___  >__|  /____  >|   __/  2026
                \/                            \/           \/ |__|
-> Copyright notice:
-© 2018-2026 Jakub Maksymilian Fober
+Copyright notice:
+	© 2018-2026 Jakub Maksymilian Fober
 
-> Licensing:
-Licensed under the Open Community License v1.1 + Software Attribution v1
-(OCL v1.1 + SWAtt v1). To view the authoritative license text visit these links:
-https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/LICENSE
-https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/addons/SWAtt-v1.md
-For a summary visit this link:
-https://github.com/OpenCommunityLicence/OpenCommunityLicence
+Licensing:
+	Licensed under the Open Community License v1.1 + Software Attribution v1 + Micro Business v1
+	(OCL v1.1 + SWAtt v1 + Micro v1). To view the authoritative license text visit these links:
+	  https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/LICENSE
+	  https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/addons/SWAtt-v1.md
+	  https://github.com/OpenCommunityLicence/OpenCommunityLicence/blob/main/addons/Micro-v1.md
+	For a summary visit this link:
+	  https://github.com/OpenCommunityLicence/OpenCommunityLicence
 
-> Contact info:
-For inquiries, please contact the designer and copyright owner at:
-jakub.m.fober@protonmail.com
-________________________________________________________________________________
+Contact info:
+	For inquiries, please contact the designer and copyright owner at:
+	  jakub.m.fober@protonmail.com
 
-> Updates:
-Visit GitHub repo at https://github.com/Fubaxiusz/fubax-shaders
+Updates:
+	Visit GitHub repo at https://github.com/Fubaxiusz/fubax-shaders
 
-> Sources:
-This shader version is based upon following research article:
-	Perspective picture from Visual Sphere:
-	a new approach to image rasterization
-	arXiv:2003.10558 [cs.GR] (2020)
-	https://arxiv.org/abs/2003.10558
-and
-	Temporally-smooth Antialiasing and Lens Distortion
-	with Rasterization Map
-	arXiv:2010.04077 [cs.GR] (2020)
-	https://arxiv.org/abs/2010.04077
-and
-	Aximorphic Perspective Projection Model for Immersive Imagery
-	arXiv:2102.12682 [cs.GR] (2021)
-	https://arxiv.org/abs/2102.12682
-by Fober, J. M.
-________________________________________________________________________________
+About:
+	This version of PerfectPerspective FX offers.
 
-Please respect the license */
+Sources:
+	This shader version is based upon following research article:
+	  Perspective picture from Visual Sphere:
+	  a new approach to image rasterization
+	  arXiv:2003.10558 [cs.GR] (2020)
+	  https://arxiv.org/abs/2003.10558
+	and
+	  Temporally-smooth Antialiasing and Lens Distortion
+	  with Rasterization Map
+	  arXiv:2010.04077 [cs.GR] (2020)
+	  https://arxiv.org/abs/2010.04077
+	and
+	  Aximorphic Perspective Projection Model for Immersive Imagery
+	  arXiv:2102.12682 [cs.GR] (2021)
+	  https://arxiv.org/abs/2102.12682
+	by Fober, J. M.
+*/
 
 /* >> Macros << */
 
@@ -652,16 +653,16 @@ float3 p_perfectPerspective(
 
 technique PerfectPerspectiveCinema
 <
-	ui_label = "LENS: Anamorphic Cinematic";
+	ui_label = "LENS.FX: Anamorphic";
 	ui_tooltip =
-		"GET CINEMATIC LENS\n"
-		"\n"
 		" __________               _______________\n"
 		" \\______   \\ ____________/ ____\\______   \\ ___________  ____________\n"
 		"  |     ___// __ \\_  __ \\   __\\ |     ___// __ \\_  __ \\/  ___/\\____ \\\n"
 		"  |    |   \\  ___/|  | \\/|  |   |    |   \\  ___/|  | \\/\\___ \\ |  |_> >\n"
 		"  |____|    \\___  >__|   |__|   |____|    \\___  >__|  /____  >|   __/\n"
 		"                \\/                            \\/           \\/ |__|\n"
+		"Anamorphic (cinema film lens) lens distortion effect, fully featured.\n"
+		"\n"
 		"Instructions:\n"
 		"\n"
 		"	1. Select proper FOV angle/type matching game/settings.\n"
@@ -689,10 +690,9 @@ technique PerfectPerspectiveCinema
 		"	arXiv:2102.12682 [cs.GR] (2021)\n"
 		"\n"
 		"© 2018-2026 Jakub Maksymilian Fober\n"
-		"Licensed under the Open Community License v1.1 + Software Attribution v1\n"
-		"(OCL v1.1 + SWAtt v1) | please respect the license.";
->
-{
+		"Licensed under the Open Community License v1.1+ Software Attribution v1\n"
+		"+ Micro Business v1, (OCL v1.1 + SWAtt v1 + Micro v1).";
+>{
 	#if PP_MIPMAPPING_LEVEL
 	pass CreateMipMaps
 	{

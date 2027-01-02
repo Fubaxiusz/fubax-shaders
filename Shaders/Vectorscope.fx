@@ -459,9 +459,9 @@ technique Vectorscope
 	ui_tooltip =
 		"Analyze colors using vectorscope color-wheel.\n"
 		"\n"
-		"This effect © 2021-2023 Jakub Maksymilian Fober\n"
-		"Licensed under CC BY-NC-ND 3.0 +\n"
-		"for additional permissions see the source code.";
+		"This FX © 2021-2026 Jakub Maksymilian Fober\n"
+		"Licensed under OCL v1.1 + SWAtt v1 +\n"
+		"for additional info see the source code.";
 >
 {
 #if SCOPES_FAST_CHECKERBOARD

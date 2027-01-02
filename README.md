@@ -3,13 +3,8 @@ This repository contains a collection of post-processing ReShade shaders, which 
 
 -----
 
-## Donations
-If you want to support this, visit [*PayPal link*](https://paypal.me/fubax).
-
------
-
 # FAQ for gamedevs
-*How to integrate Fisheye shader into my upcoming game?*
+*How to integrate Fisheye shader into your upcoming game?*
 * Let me know, by email so I can be happy. *(it's in the source)*
 * Add my name in the game credits.
 
@@ -18,6 +13,10 @@ Example:
 ```
 Using Aximorphic camera by Jakub Max Fober
 (OCL v1.1 + SWAtt v1 + Micro v1)
+```
+or
+```
+Using shaders by Jakub Max Fober
 ```
 -----
 
@@ -70,5 +69,5 @@ Contact me via e-mail [*jakub.m.fober@pm.me*](mailto:jakub.m.fober@protonmail.co
 Besides the shaders created from the ground up by me, a few of them were created as entirely new versions of existing effects, like [Tilt Shift](/Shaders/TiltShift.fx), [Monitor Gamma](/Shaders/MonitorGamma.fx) or [ACES](/Shaders/ACES.fx).
 
 <p align=center>
-© 2026 Jakub Maksymilian Fober
+© 2027 Jakub Maksymilian Fober
 </p>
